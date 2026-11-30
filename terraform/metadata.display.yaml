@@ -1,0 +1,257 @@
+apiVersion: blueprints.cloud.google.com/v1alpha1
+kind: BlueprintMetadata
+metadata:
+  name: rayline-arc-router-on-gke-display
+  annotations:
+    config.kubernetes.io/local-config: 'true'
+spec:
+  info:
+    title: Rayline ARC router on GKE
+    source:
+      repo: https://github.com/rayline-ai/rayline-arc-gke.git
+      sourceType: git
+      dir: /terraform
+  ui:
+    input:
+      variables:
+        agentgateway_image_repo:
+          name: agentgateway_image_repo
+          title: Agentgateway Image Repo
+          invisible: true
+        agentgateway_image_tag:
+          name: agentgateway_image_tag
+          title: Agentgateway Image Tag
+          invisible: true
+        arc_cell_image_repo:
+          name: arc_cell_image_repo
+          title: Arc Cell Image Repo
+          invisible: true
+        arc_cell_image_tag:
+          name: arc_cell_image_tag
+          title: Arc Cell Image Tag
+          invisible: true
+        arc_policy_bundle_image_repo:
+          name: arc_policy_bundle_image_repo
+          title: Arc Policy Bundle Image Repo
+          invisible: true
+        arc_policy_bundle_image_tag:
+          name: arc_policy_bundle_image_tag
+          title: Arc Policy Bundle Image Tag
+          invisible: true
+        arc_policy_image_repo:
+          name: arc_policy_image_repo
+          title: Arc Policy Image Repo
+          invisible: true
+        arc_policy_image_tag:
+          name: arc_policy_image_tag
+          title: Arc Policy Image Tag
+          invisible: true
+        cluster_location:
+          name: cluster_location
+          title: Cluster Location
+          section: cluster
+        cluster_name:
+          name: cluster_name
+          title: Cluster Name
+          section: cluster
+        cpu_machine_type:
+          name: cpu_machine_type
+          title: CPU node machine type
+          section: cluster
+        cpu_node_count:
+          name: cpu_node_count
+          title: CPU nodes per zone
+          section: cluster
+        create_cluster:
+          name: create_cluster
+          title: Create Cluster
+          section: cluster
+        create_gpu_pool:
+          name: create_gpu_pool
+          title: Create Gpu Pool
+          section: gpu
+        edge_api_keys:
+          name: edge_api_keys
+          title: Client API keys (sha256 hashes) and daily USD budgets
+          section: app
+        edge_internal_load_balancer:
+          name: edge_internal_load_balancer
+          title: Internal (VPC-only) load balancer
+          section: app
+        edge_service_type:
+          name: edge_service_type
+          title: Edge Service type (ClusterIP or LoadBalancer)
+          section: app
+        envoy_image_repo:
+          name: envoy_image_repo
+          title: Envoy Image Repo
+          invisible: true
+        envoy_image_tag:
+          name: envoy_image_tag
+          title: Envoy Image Tag
+          invisible: true
+        gpu_accelerator_count:
+          name: gpu_accelerator_count
+          title: Gpu Accelerator Count
+          section: gpu
+        gpu_accelerator_type:
+          name: gpu_accelerator_type
+          title: Gpu Accelerator Type
+          section: gpu
+        gpu_disk_size_gb:
+          name: gpu_disk_size_gb
+          title: Gpu Disk Size Gb
+          section: gpu
+        gpu_disk_type:
+          name: gpu_disk_type
+          title: Gpu Disk Type
+          section: gpu
+        gpu_driver_version:
+          name: gpu_driver_version
+          title: NVIDIA driver (LATEST gives R580+)
+          section: gpu
+        gpu_machine_type:
+          name: gpu_machine_type
+          title: Gpu Machine Type
+          section: gpu
+        gpu_max_nodes:
+          name: gpu_max_nodes
+          title: Gpu Max Nodes
+          section: gpu
+        gpu_min_nodes:
+          name: gpu_min_nodes
+          title: Gpu Min Nodes
+          section: gpu
+        gpu_pool_name:
+          name: gpu_pool_name
+          title: Gpu Pool Name
+          section: gpu
+        gpu_spot:
+          name: gpu_spot
+          title: Use Spot VMs for the GPU node
+          section: gpu
+        gpu_zones:
+          name: gpu_zones
+          title: GPU zones (each must offer the GPU machine type)
+          section: gpu
+        helm_chart_name:
+          name: helm_chart_name
+          title: Helm Chart Name
+          invisible: true
+        helm_chart_repo:
+          name: helm_chart_repo
+          title: Helm Chart Repo
+          invisible: true
+        helm_chart_version:
+          name: helm_chart_version
+          title: Helm Chart Version
+          invisible: true
+        helm_release_name:
+          name: helm_release_name
+          title: Helm Release Name
+          section: app
+        marketplace_partner_solution_urn:
+          name: marketplace_partner_solution_urn
+          title: Marketplace Partner Solution Urn
+          invisible: true
+        marketplace_service_name:
+          name: marketplace_service_name
+          title: Marketplace Service Name
+          invisible: true
+        namespace:
+          name: namespace
+          title: Namespace
+          section: app
+        network_name:
+          name: network_name
+          title: Network Name
+          section: cluster
+        node_service_account:
+          name: node_service_account
+          title: Node Service Account
+          section: cluster
+        openrouter_api_key:
+          name: openrouter_api_key
+          title: OpenRouter API key (stored in Terraform state; leave empty to create
+            the Secret yourself)
+          section: app
+          toggleUsingVariables:
+          - variableName: upstream
+            variableValues:
+            - openrouter
+            type: DISPLAY_VARIABLE_TOGGLE_TYPE_STRING
+        openrouter_secret_name:
+          name: openrouter_secret_name
+          title: Openrouter Secret Name
+          section: app
+          toggleUsingVariables:
+          - variableName: upstream
+            variableValues:
+            - openrouter
+            type: DISPLAY_VARIABLE_TOGGLE_TYPE_STRING
+        upstream:
+          name: upstream
+          title: Model provider
+          section: app
+          enumValueLabels:
+          - label: Vertex AI in your project (default; no keys)
+            value: vertex
+          - label: OpenRouter (opt-in; your own key)
+            value: openrouter
+        vertex_project:
+          name: vertex_project
+          title: Vertex AI project (empty = this project)
+          section: app
+          toggleUsingVariables:
+          - variableName: upstream
+            variableValues:
+            - vertex
+            type: DISPLAY_VARIABLE_TOGGLE_TYPE_STRING
+        vertex_location:
+          name: vertex_location
+          title: Vertex AI location
+          invisible: true
+        vertex_models:
+          name: vertex_models
+          title: Vertex AI models (remove one to exclude it)
+          section: app
+          toggleUsingVariables:
+          - variableName: upstream
+            variableValues:
+            - vertex
+            type: DISPLAY_VARIABLE_TOGGLE_TYPE_STRING
+        project_id:
+          name: project_id
+          title: Project Id
+          invisible: true
+        redis_image_repo:
+          name: redis_image_repo
+          title: Redis Image Repo
+          invisible: true
+        redis_image_tag:
+          name: redis_image_tag
+          title: Redis Image Tag
+          invisible: true
+        python_image_repo:
+          name: python_image_repo
+          title: Python Image Repo
+          invisible: true
+        python_image_tag:
+          name: python_image_tag
+          title: Python Image Tag
+          invisible: true
+        release_channel:
+          name: release_channel
+          title: Release Channel
+          section: cluster
+        subnetwork_name:
+          name: subnetwork_name
+          title: Subnetwork Name
+          section: cluster
+      sections:
+      - name: cluster
+        title: Cluster
+      - name: gpu
+        title: GPU node pool (ARC policy service)
+      - name: app
+        title: Router

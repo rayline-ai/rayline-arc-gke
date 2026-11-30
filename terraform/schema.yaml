@@ -1,0 +1,47 @@
+# Marketplace image map: the key is the image path after the Artifact Registry
+# repo (us-docker.pkg.dev/<project>/<repo>/<key>); each variable receives one part
+# of the URI of Google's copy at publish time.
+images:
+  rayline-arc/agentgateway:
+    variables:
+      agentgateway_image_repo:
+        type: REPO_WITH_REGISTRY_WITH_NAME
+      agentgateway_image_tag:
+        type: TAG
+  rayline-arc/envoy:
+    variables:
+      envoy_image_repo:
+        type: REPO_WITH_REGISTRY_WITH_NAME
+      envoy_image_tag:
+        type: TAG
+  rayline-arc/arc-cell:
+    variables:
+      arc_cell_image_repo:
+        type: REPO_WITH_REGISTRY_WITH_NAME
+      arc_cell_image_tag:
+        type: TAG
+  rayline-arc/redis:
+    variables:
+      redis_image_repo:
+        type: REPO_WITH_REGISTRY_WITH_NAME
+      redis_image_tag:
+        type: TAG
+  rayline-arc/arc-policy:
+    variables:
+      arc_policy_image_repo:
+        type: REPO_WITH_REGISTRY_WITH_NAME
+      arc_policy_image_tag:
+        type: TAG
+  rayline-arc/arc-policy-bundle:
+    variables:
+      arc_policy_bundle_image_repo:
+        type: REPO_WITH_REGISTRY_WITH_NAME
+      arc_policy_bundle_image_tag:
+        type: TAG
+  # The idle guard CronJob and the helm smoke test (chart images.python).
+  rayline-arc/python:
+    variables:
+      python_image_repo:
+        type: REPO_WITH_REGISTRY_WITH_NAME
+      python_image_tag:
+        type: TAG

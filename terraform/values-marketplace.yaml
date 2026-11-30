@@ -1,0 +1,51 @@
+# Overlay for customer (Marketplace or plain Helm) installs of the rayline-arc
+# chart. Uses the chart's commonLabels, marketplace.*, policy.bundleImage and
+# agentgateway.service values.
+#
+# Images are NOT set here: Terraform sets them from the Marketplace image
+# variables (schema.yaml), and a plain Helm install adds the images.<tag>.yaml
+# file printed by mirror-images.sh (every image by digest from one registry path).
+
+# No internal lane label on customer objects (null deletes the chart's default key).
+commonLabels:
+  lane: null
+
+images:
+  # Only the GCS fetch path uses it; customer installs read the package bundle image.
+  cloudSdk: ""
+
+policy:
+  # Customer installs read the package bundle image, never a bucket.
+  packagesURL: ""
+  compileCacheURL: ""
+  # Marketplace consumption tracking needs requests and limits for cpu, memory
+  # and ephemeral-storage on every container.
+  resources:
+    requests: {cpu: "6", memory: 32Gi, ephemeral-storage: 40Gi, nvidia.com/gpu: 1}
+    limits: {cpu: "40", memory: 48Gi, ephemeral-storage: 60Gi, nvidia.com/gpu: 1}
+  fetchResources:
+    requests: {cpu: 500m, memory: 512Mi, ephemeral-storage: 1Gi}
+    # Marketplace needs an ephemeral-storage limit here too. It equals the policy container's:
+    # the pod's effective limit is the larger of the init container's and the sum of the app
+    # containers', so this never lowers it (a small init limit evicted the policy pod once).
+    limits: {cpu: "2", memory: 2Gi, ephemeral-storage: 60Gi}
+
+cell:
+  envoy:
+    resources:
+      requests: {cpu: 250m, memory: 256Mi, ephemeral-storage: 256Mi}
+      limits: {cpu: "1", memory: 1Gi, ephemeral-storage: 1Gi}
+  vsr:
+    resources:
+      requests: {cpu: "1", memory: 1Gi, ephemeral-storage: 256Mi}
+      limits: {cpu: "2", memory: 2Gi, ephemeral-storage: 1Gi}
+
+redis:
+  resources:
+    requests: {cpu: 100m, memory: 256Mi, ephemeral-storage: 64Mi}
+    limits: {cpu: "1", memory: 1Gi, ephemeral-storage: 256Mi}
+
+agentgateway:
+  resources:
+    requests: {cpu: 100m, memory: 128Mi, ephemeral-storage: 64Mi}
+    limits: {cpu: "1", memory: 512Mi, ephemeral-storage: 256Mi}
