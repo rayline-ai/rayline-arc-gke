@@ -41,11 +41,20 @@ requests arrive. See [Stop paying for an idle GPU](#stop-paying-for-an-idle-gpu)
    want routed: Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, Grok 4.7 and DeepSeek V4.1 Flash.
    Terraform can't accept model terms for you. To leave a model out, remove it from `vertex_models`,
    and the router chooses among the rest.
+
+   Each model has its own **Enable** button. For the Claude models it opens a short access form from
+   Anthropic, then a Marketplace agreement (billed per token, nothing upfront). A turn the router sends
+   to a model that isn't enabled fails with `404` ("model service returned an invalid error response").
 3. **Permissions for the account that deploys.** Two things are needed:
    - Create GKE clusters and node pools in the project.
    - Grant `roles/aiplatform.user` on `vertex_project` to the router's identity. That grant needs Project IAM Admin there.
 
    The deployment enables `aiplatform.googleapis.com` on `vertex_project`.
+
+   With **Deployment Service Account > New account**, the deploy form creates the service account
+   and grants it the six roles the deployment needs: Kubernetes Engine Admin, Service Account User,
+   Service Usage Admin, Project IAM Admin, Cloud Infrastructure Manager Agent and Compute Viewer.
+   With an existing account, grant it those six roles first.
 4. **Client API keys.** Generate one random key per team or user. Keep the raw keys yourself, and
    give the deployment only their SHA-256 hashes:
 
@@ -71,6 +80,10 @@ On the product page, click the deploy button and fill in the form:
 
 Deploy. Infrastructure Manager applies the Terraform. Its outputs include `connect_command` and
 `readiness_command`.
+
+If Deploy fails at once with "Service account ... does not exist" while creating a new account, IAM
+hasn't caught up with the account the form just created. Delete that service account (it has no roles
+yet), wait two minutes, and deploy again.
 
 ## 3. Wait for ready
 
